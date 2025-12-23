@@ -2,22 +2,15 @@ import logo from './logo.svg';
 import './App.css';
 
 function App() {
+  let postId=1;
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Welcome to posts and Comments</h1>
+      <form onSubmit={}>
+        <label>Enter post id(1-100)</label><br></br>
+        <input type="number" /><br></br>
+        <button type='submit'>submit</button>
+      </form>
     </div>
   );
 }
