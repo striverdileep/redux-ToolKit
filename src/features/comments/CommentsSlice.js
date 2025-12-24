@@ -16,6 +16,11 @@ const fetchComments = createAsyncThunk("comments/fetchComments", () => {
 const CommentsSlice = createSlice({
   name: "comments",
   initialState,
+  reducer: {
+    loading: (state) => {
+      state.loading = true;
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(fetchComments.pending, (state) => {
       state.loading = true;

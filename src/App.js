@@ -1,17 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { useState } from "react";
+import PostsView from "./features/posts/PostsView";
+import { Provider } from "react-redux";
+import store from "./features/Store";
 
 function App() {
-  let postId=1;
+  const [showPost, setShowPost] = useState(false);
+
   return (
-    <div className="App">
-      <h1>Welcome to posts and Comments</h1>
-      <form onSubmit={}>
-        <label>Enter post id(1-100)</label><br></br>
-        <input type="number" /><br></br>
-        <button type='submit'>submit</button>
-      </form>
-    </div>
+    <Provider store={store}>
+      <div className="App">
+        <h1>Welcome to posts</h1>
+
+        <button
+          onClick={() => {
+            setShowPost(true);
+          }}
+        >
+          Get Posts
+        </button>
+
+        <hr />
+
+        {showPost && <PostsView />}
+      </div>
+    </Provider>
   );
 }
 
